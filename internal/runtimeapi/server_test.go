@@ -495,14 +495,14 @@ func TestValidateDelayGoalRequest_RejectsNegativeDuration(t *testing.T) {
 
 func TestValidateDelayGoalRequest_RejectsDurationTooLarge(t *testing.T) {
 	_, _, err := validateDelayGoalRequest(DelayGoalRequest{
-		Duration: "13h",
+		Duration: "31m",
 		Reason:   "test reason",
 	})
 	if err == nil {
-		t.Fatal("expected error for duration > 12h")
+		t.Fatal("expected error for duration > 30m")
 	}
-	if !strings.Contains(err.Error(), "must not exceed 12h") {
-		t.Fatalf("expected 'must not exceed 12h', got: %v", err)
+	if !strings.Contains(err.Error(), "must not exceed 30m") {
+		t.Fatalf("expected 'must not exceed 30m', got: %v", err)
 	}
 }
 
@@ -551,19 +551,6 @@ func TestValidateDelayGoalRequest_AcceptsValidDuration(t *testing.T) {
 	}
 }
 
-func TestValidateDelayGoalRequest_AcceptsCompoundDuration(t *testing.T) {
-	duration, _, err := validateDelayGoalRequest(DelayGoalRequest{
-		Duration: "2h30m",
-		Reason:   "waiting for review, then re-check",
-	})
-	if err != nil {
-		t.Fatalf("expected success for compound duration, got: %v", err)
-	}
-	if duration != 2*time.Hour+30*time.Minute {
-		t.Fatalf("expected 2h30m, got %s", duration)
-	}
-}
-
 func TestValidateDelayGoalRequest_RejectsEmptyReason(t *testing.T) {
 	_, _, err := validateDelayGoalRequest(DelayGoalRequest{
 		Duration: "5m",
@@ -579,14 +566,14 @@ func TestValidateDelayGoalRequest_RejectsEmptyReason(t *testing.T) {
 
 func TestValidateDelayGoalRequest_AcceptsMaxDelay(t *testing.T) {
 	duration, _, err := validateDelayGoalRequest(DelayGoalRequest{
-		Duration: "12h",
-		Reason:   "long wait for external dependency",
+		Duration: "30m",
+		Reason:   "waiting for CI build to complete",
 	})
 	if err != nil {
-		t.Fatalf("expected success for 12h, got: %v", err)
+		t.Fatalf("expected success for 30m, got: %v", err)
 	}
-	if duration != 12*time.Hour {
-		t.Fatalf("expected 12h, got %s", duration)
+	if duration != 30*time.Minute {
+		t.Fatalf("expected 30m, got %s", duration)
 	}
 }
 

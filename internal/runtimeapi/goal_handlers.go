@@ -212,8 +212,8 @@ func validateDelayGoalRequest(req DelayGoalRequest) (time.Duration, string, erro
 	if duration < 0 {
 		return 0, "", errors.New("duration must not be negative")
 	}
-	if duration > 12*time.Hour {
-		return 0, "", errors.New("duration must not exceed 12h")
+	if duration > 30*time.Minute {
+		return 0, "", errors.New("duration must not exceed 30m")
 	}
 	if duration > 0 && duration < time.Minute {
 		return 0, "", errors.New("duration must be either 0s or at least 1m")
