@@ -15,7 +15,7 @@ require (
 	github.com/go-resty/resty/v2 v2.17.2
 	github.com/larksuite/oapi-sdk-go/v3 v3.7.5
 	github.com/oklog/run v1.2.0
-	github.com/oklog/ulid/v2 v2.1.1
+	github.com/oklog/ulid/v2 v2.1.2
 	github.com/robfig/cron/v3 v3.0.1
 	github.com/rs/zerolog v1.35.1
 	github.com/spf13/cobra v1.10.2
